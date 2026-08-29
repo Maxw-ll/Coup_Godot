@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dtoaskjjslftr"]
+
+[ext_resource type="Script" uid="uid://lt7iiw3jpv5i" path="res://scripts/menu/Menu.cs" id="1_v46pp"]
+
+[node name="Menu" type="Control" unique_id=683026839 node_paths=PackedStringArray("_hostButton", "_joinButton", "_codeLine", "_nameLine")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v46pp")
+_hostButton = NodePath("VBoxContainer/HBoxContainer/Host")
+_joinButton = NodePath("VBoxContainer/HBoxContainer/Join")
+_codeLine = NodePath("VBoxContainer/RoomCode")
+_nameLine = NodePath("VBoxContainer/Name")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=193805946]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -171.25
+offset_top = -45.0
+offset_right = 171.25
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1547651546]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Host" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1663204413]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "Host"
+
+[node name="Join" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1283839920]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 25
+text = "Join"
+
+[node name="Name" type="LineEdit" parent="VBoxContainer" unique_id=646530053]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+placeholder_text = "Name"
+
+[node name="RoomCode" type="LineEdit" parent="VBoxContainer" unique_id=831023997]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+placeholder_text = "Código da Sala"

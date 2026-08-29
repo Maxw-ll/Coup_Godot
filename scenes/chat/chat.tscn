@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dmxdpbtcyfcds"]
+
+[ext_resource type="Script" uid="uid://bbdi1xa5q6myo" path="res://scripts/chat/Chat.cs" id="1_1uvf6"]
+
+[node name="Chat" type="Control" unique_id=2126993338 node_paths=PackedStringArray("_chatBox", "_chatMessage", "_sendButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1uvf6")
+_chatBox = NodePath("ColorRect/ChatBox")
+_chatMessage = NodePath("ChatMessage")
+_sendButton = NodePath("Button")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=936272870]
+custom_minimum_size = Vector2(459, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.5
+offset_top = -194.0
+offset_right = 129.5
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11494105, 0.11494105, 0.11494105, 0.6)
+
+[node name="ChatBox" type="RichTextLabel" parent="ColorRect" unique_id=1253470455]
+custom_minimum_size = Vector2(459, 0)
+custom_maximum_size = Vector2(439, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.5
+offset_top = -84.0
+offset_right = 219.5
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RoomCode" type="ColorRect" parent="." unique_id=1741500069]
+custom_minimum_size = Vector2(-1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 68.0
+offset_top = 60.0
+offset_right = 226.0
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11494105, 0.11494105, 0.11494105, 0.6)
+
+[node name="RoomCoceText" type="RichTextLabel" parent="RoomCode" unique_id=14420912]
+custom_maximum_size = Vector2(439, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "000000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChatMessage" type="TextEdit" parent="." unique_id=1005842156]
+custom_minimum_size = Vector2(459, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -229.5
+offset_top = 12.0
+offset_right = 229.5
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=1494761955]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.25
+offset_top = 59.0
+offset_right = 55.25
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SEND 
+[ENTER]"

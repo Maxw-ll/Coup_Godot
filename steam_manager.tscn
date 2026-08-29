@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bassjn6fj2jkw"]
+
+[ext_resource type="Script" uid="uid://cyjywjtvk5bdu" path="res://UI.cs" id="1_rlkpa"]
+[ext_resource type="Texture2D" uid="uid://3dbjofou3cob" path="res://icon.svg" id="2_6soop"]
+[ext_resource type="PackedScene" uid="uid://bm3je62a62e28" path="res://player.tscn" id="3_agc36"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w2gxj"]
+size = Vector2(1151.5, 86)
+
+[node name="Node2D" type="Node2D" unique_id=126929498]
+
+[node name="Control" type="Control" parent="." unique_id=153545585 node_paths=PackedStringArray("_button")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_rlkpa")
+_button = NodePath("ColorRect/Button")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1343606913]
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 637.0
+
+[node name="Button" type="Button" parent="Control/ColorRect" unique_id=1375447604]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.5
+offset_top = -15.5
+offset_right = 25.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "HOST"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1316062444]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1298583628]
+position = Vector2(574.25, 578)
+shape = SubResource("RectangleShape2D_w2gxj")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1210526445]
+modulate = Color(0.49204603, 0.92764384, 1.2427572, 1)
+position = Vector2(574, 582)
+scale = Vector2(8.984375, 0.6953125)
+texture = ExtResource("2_6soop")
+
+[node name="CharacterBody2D" parent="." unique_id=500539740 instance=ExtResource("3_agc36")]
+position = Vector2(212, 353)
