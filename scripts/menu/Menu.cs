@@ -29,15 +29,45 @@ public partial class Menu : Control
     private void OnHostPressed()
     {
         //Criar o Lobby
-        NetworkManager.Instance.CreateHostPeer();
+    
+        if(!VerifyName() && NetworkManager.Instance.CurrentConnectionType == ConnectionType.Local) return;
+        NetworkManager.Instance.CreateHostPeer(); 
         GetTree().ChangeSceneToFile("res://scenes//chat//chat.tscn");
     }
 
     private void OnJoinPressed()
     {   
-        //Entrar em um Lobby
-        NetworkManager.Instance.CreateClientPeer(_codeLine.Text);
-        GetTree().ChangeSceneToFile("res://scenes//chat//chat.tscn");
+        if(VerifyName() || VerifyRoomCodeTemplate())
+        {
+            //Entrar em um Lobby
+            NetworkManager.Instance.CreateClientPeer(_codeLine.Text);
+            GetTree().ChangeSceneToFile("res://scenes//chat//chat.tscn");
+        }
     }
+
+    private bool VerifyRoomCodeTemplate()
+    {   
+        
+        if(_codeLine.Visible)
+        {
+            string roomCodeClean = _codeLine.Text.Trim();
+            if(roomCodeClean.Length == LobbyManager.Instance.LengthRoomCode) return true;
+        }
+
+        _codeLine.Clear();
+        return false;
+    }
+
+    private bool VerifyName()
+    {
+        if(_nameLine.Visible && _nameLine.Text.Trim() != "")
+        {
+            SteamManager.Instance.SteamName = _nameLine.Text;
+            return true;
+        }
+
+        return false;
+    }
+
 
 }

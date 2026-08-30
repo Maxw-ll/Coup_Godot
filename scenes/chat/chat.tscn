@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bbdi1xa5q6myo" path="res://scripts/chat/Chat.cs" id="1_1uvf6"]
 
-[node name="Chat" type="Control" unique_id=2126993338 node_paths=PackedStringArray("_chatBox", "_chatMessage", "_sendButton")]
+[node name="Chat" type="Control" unique_id=2126993338 node_paths=PackedStringArray("_chatBox", "_roomCodeBox", "_chatMessage", "_sendButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1uvf6")
 _chatBox = NodePath("ColorRect/ChatBox")
+_roomCodeBox = NodePath("RoomCode/RoomCoceText")
 _chatMessage = NodePath("ChatMessage")
 _sendButton = NodePath("Button")
 
@@ -70,10 +71,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 2
 theme_override_font_sizes/normal_font_size = 30
-text = "000000"
 horizontal_alignment = 1
 vertical_alignment = 1
+selection_enabled = true
 
 [node name="ChatMessage" type="TextEdit" parent="." unique_id=1005842156]
 custom_minimum_size = Vector2(459, 0)

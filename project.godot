@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 SteamManager="*uid://c3apjw51ognk7"
 LobbyManager="*uid://v3wxjtib7djk"
 NetworkManager="*uid://7ewjw4e6d1ar"
+PlayerRegistry="*uid://kull5eoo2hxa"
 
 [display]
 

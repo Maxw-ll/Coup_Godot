@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using Godot;
 
 namespace Globals;
@@ -16,7 +18,9 @@ public partial class NetworkManager : Node
     private int _portaLocal = 7777;
 
     [Signal]
-    public delegate void MessageReceiveEventHandler(string msg);
+    public delegate void MessageReceiveEventHandler(long peerId,string msg);
+    [Signal]
+    public delegate void HostCreatedEventHandler(string playerName);
 
     public override void _Ready()
     {
@@ -47,7 +51,7 @@ public partial class NetworkManager : Node
 
     public void ConnectLobbyManagerSignals()
     {
-        LobbyManager.Instance.Connect(LobbyManager.SignalName.LobbyJoined, Callable.From(OnLobbyJoined));
+        LobbyManager.Instance.Connect(LobbyManager.SignalName.LobbyJoined, Callable.From<string>(OnLobbyJoined));
         LobbyManager.Instance.Connect(LobbyManager.SignalName.LobbyCreated, Callable.From(OnLobbyCreated));
     }
     #endregion
@@ -71,7 +75,8 @@ public partial class NetworkManager : Node
 
     private void OnConnectedToServer()
     {
-        GD.Print("Conectado ao Servidor!");  
+        GD.Print("Conectado ao Servidor!");
+        PlayerRegistry.Instance.RegisterLocalPlayer(SteamManager.Instance.SteamName);
     }
 
     private void OnConnectionFailed()
@@ -146,6 +151,7 @@ public partial class NetworkManager : Node
         _peer = peer;
         _isHost = true;
         Multiplayer.MultiplayerPeer = _peer;
+        EmitSignal(SignalName.HostCreated, SteamManager.Instance.SteamName);
         GD.Print($"Host {CurrentConnectionType} criado com sucesso!");
     }
 
@@ -195,6 +201,7 @@ public partial class NetworkManager : Node
 		}
         _isHost = true;
 		Multiplayer.MultiplayerPeer = _peer;
+        EmitSignal(SignalName.HostCreated, SteamManager.Instance.SteamName);
 		GD.Print($"Host {CurrentConnectionType} criado com sucesso!");
 	}
 
@@ -207,8 +214,9 @@ public partial class NetworkManager : Node
         LobbyManager.Instance.JoinLobby(roomCode);
 	}
 
-    private void OnLobbyJoined()
+    private void OnLobbyJoined(string roomCode)
     {   
+        if(_isHost) return;
        
         Variant peerVariant = ClassDB.Instantiate("SteamMultiplayerPeer");
 
@@ -228,16 +236,19 @@ public partial class NetworkManager : Node
 
     #endregion
 
-    #region Teste RPC
+    #region Teste RPC  
     [Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
     private void ReceiveMessage(string msg)
     {   
         long senderId = Multiplayer.GetRemoteSenderId();
-        EmitSignal(SignalName.MessageReceive, msg);
+        EmitSignal(SignalName.MessageReceive, senderId, msg);
         GD.Print($"{senderId}: {msg}");
     }
 
-
+    /// <summary>
+    /// Envia mensagem chamando a função RPC
+    /// </summary>
+    /// <param name="msg"></param>
     public void SendMessage(string msg)
     {
         Rpc(nameof(ReceiveMessage), msg);

@@ -5,6 +5,7 @@ public partial class Chat : Control
 {
     
     [Export] private RichTextLabel _chatBox;
+    [Export] private RichTextLabel _roomCodeBox;
     [Export] private TextEdit _chatMessage;
     [Export] private Button _sendButton;
 
@@ -13,7 +14,24 @@ public partial class Chat : Control
     public override void _Ready()
     {
         _sendButton.Connect(Button.SignalName.Pressed, Callable.From(OnSendButtonPressed));
-        NetworkManager.Instance.Connect(NetworkManager.SignalName.MessageReceive, Callable.From<string>(OnMessageReceive));
+        NetworkManager.Instance.Connect(NetworkManager.SignalName.MessageReceive, Callable.From<long, string>(OnMessageReceive));
+        LobbyManager.Instance.Connect(LobbyManager.SignalName.LobbyJoined, Callable.From<string>(OnLobbyJoined));
+        if(NetworkManager.Instance.CurrentConnectionType == ConnectionType.Local)
+        {   
+            if(_roomCodeBox.GetParent() is Control parent)
+            {
+                parent.Hide();
+            }
+        }
+        else
+        {
+            _roomCodeBox.Visible = true;
+        }
+    }
+
+    private void OnLobbyJoined(string roomCode)
+    {
+        _roomCodeBox.Text = roomCode;
     }
 
     public override void _Process(double delta)
@@ -41,9 +59,9 @@ public partial class Chat : Control
     }
 
 
-    private void OnMessageReceive(string msg)
+    private void OnMessageReceive(long peerId, string msg)
     {
-        _chatBox.Text += $"{msg} \n";
+        _chatBox.Text += $"{PlayerRegistry.Instance.GetPlayerName(peerId)}: {msg} \n";
     }
 
 }

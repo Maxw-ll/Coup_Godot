@@ -18,14 +18,14 @@ public partial class LobbyManager : Node2D
 	private enum LobbyType {Private = 0, FriendsOnly = 1, Public = 2, Invisible = 3}
 
 	public int MaxPlayers {get; private set;} = 6;
-	private int _lengthRoomCode = 6; 
+	public int LengthRoomCode {get; private set;} = 6; 
 	private string _roomCode;
 	private float _timeAwait = 0.125f;
 	
 	public long LobyyId {get; private set;}
 
 	[Signal]
-	public delegate void LobbyJoinedEventHandler();
+	public delegate void LobbyJoinedEventHandler(string roomCode);
 	[Signal]
 	public delegate void LobbyCreatedEventHandler();
  
@@ -45,7 +45,7 @@ public partial class LobbyManager : Node2D
 		await ToSignal(GetTree().CreateTimer(_timeAwait), SceneTreeTimer.SignalName.Timeout);
 
 		Steam.Call("addRequestLobbyListDistanceFilter", (int)LobbyDistanceFilter.Worldwide);
-		//Steam.Call("addRequestLobbyListStringFilter", "game", "10", (int)LobbyComparison.Equal);
+		Steam.Call("addRequestLobbyListStringFilter", "game", "10", (int)LobbyComparison.Equal);
 		Steam.Call("requestLobbyList");
 	}
 	/*
@@ -109,7 +109,7 @@ public partial class LobbyManager : Node2D
 		}
 
 		LobyyId = lobbyId;
-		GenerateRoomCode(_lengthRoomCode);
+		GenerateRoomCode(LengthRoomCode);
 
 		bool isCodeSucess = Steam.Call("setLobbyData", lobbyId, "roomCode", _roomCode).AsBool();
 		bool isGameSucess = Steam.Call("setLobbyData", lobbyId, "game", "10").AsBool();
@@ -127,7 +127,7 @@ public partial class LobbyManager : Node2D
 		string lobbyName = Steam.Call("getLobbyData", lobbyId, "name").AsString();
 		string roomCode = Steam.Call("getLobbyData", lobbyId, "roomCode").AsString();
 		
-		EmitSignal(SignalName.LobbyJoined);
+		EmitSignal(SignalName.LobbyJoined, _roomCode);
 		GD.Print($"Joined! Lobby Name: {lobbyName} | Lobby Code: {roomCode}");
 	}
 	

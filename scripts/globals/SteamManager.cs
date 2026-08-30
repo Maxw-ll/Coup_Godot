@@ -11,7 +11,7 @@ public partial class SteamManager : Node
 	
 	
 	public bool IsSteamConnected {get; private set;}
-	public string SteamName {get; private set;}
+	public string SteamName {get; set;}
 	public long SteamId {get; private set;}
 
 	public override void _Ready()
