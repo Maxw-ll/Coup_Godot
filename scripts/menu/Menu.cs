@@ -11,8 +11,9 @@ public partial class Menu : Control
 
     public override void _Ready()
     {
-        _hostButton.Connect(Button.SignalName.Pressed, Callable.From(OnHostPressed));
-        _joinButton.Connect(Button.SignalName.Pressed, Callable.From(OnJoinPressed));
+        
+        _hostButton.Pressed += OnJoinPressed;
+        _joinButton.Pressed += OnJoinPressed;
 
         if(NetworkManager.Instance.CurrentConnectionType == ConnectionType.Local)
         {

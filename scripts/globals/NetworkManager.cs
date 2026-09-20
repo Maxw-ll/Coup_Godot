@@ -42,17 +42,17 @@ public partial class NetworkManager : Node
     #region Conexão Sinais
     public void ConnectMultiplayerSignals()
     {   
-        Multiplayer.Connect(MultiplayerApi.SignalName.PeerConnected, Callable.From<long>(OnPeerConnected)); 
-        Multiplayer.Connect(MultiplayerApi.SignalName.PeerDisconnected, Callable.From<long>(OnPeerDisconnected));
-        Multiplayer.Connect(MultiplayerApi.SignalName.ConnectedToServer, Callable.From(OnConnectedToServer));
-        Multiplayer.Connect(MultiplayerApi.SignalName.ConnectionFailed, Callable.From(OnConnectionFailed));
-        Multiplayer.Connect(MultiplayerApi.SignalName.ServerDisconnected, Callable.From(OnServerDisconnected));
+        Multiplayer.PeerConnected += OnPeerConnected;
+        Multiplayer.PeerDisconnected += OnPeerDisconnected;
+        Multiplayer.ConnectedToServer += OnConnectedToServer;
+        Multiplayer.ConnectionFailed += OnConnectionFailed;
+        Multiplayer.ServerDisconnected += OnServerDisconnected;
     }
 
     public void ConnectLobbyManagerSignals()
-    {
-        LobbyManager.Instance.Connect(LobbyManager.SignalName.LobbyJoined, Callable.From<string>(OnLobbyJoined));
-        LobbyManager.Instance.Connect(LobbyManager.SignalName.LobbyCreated, Callable.From(OnLobbyCreated));
+    {   
+        LobbyManager.Instance.LobbyJoined += OnLobbyJoined;
+        LobbyManager.Instance.LobbyCreated += OnLobbyCreated;
     }
     #endregion
 

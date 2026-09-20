@@ -16,8 +16,7 @@ public partial class PlayerRegistry : Node
     public override void _Ready()
     {
         Instance = this;
-
-        NetworkManager.Instance.Connect(NetworkManager.SignalName.HostCreated, Callable.From<string>(OnHostCreated));
+        NetworkManager.Instance.HostCreated += OnHostCreated;
     }
 
     public void OnHostCreated(string playerName)

@@ -13,9 +13,9 @@ public partial class Chat : Control
     
     public override void _Ready()
     {
-        _sendButton.Connect(Button.SignalName.Pressed, Callable.From(OnSendButtonPressed));
-        NetworkManager.Instance.Connect(NetworkManager.SignalName.MessageReceive, Callable.From<long, string>(OnMessageReceive));
-        LobbyManager.Instance.Connect(LobbyManager.SignalName.LobbyJoined, Callable.From<string>(OnLobbyJoined));
+        _sendButton.Pressed += OnSendButtonPressed;
+        NetworkManager.Instance.MessageReceive += OnMessageReceive;
+        LobbyManager.Instance.LobbyJoined += OnLobbyJoined;
         if(NetworkManager.Instance.CurrentConnectionType == ConnectionType.Local)
         {   
             if(_roomCodeBox.GetParent() is Control parent)

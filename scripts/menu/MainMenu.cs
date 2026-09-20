@@ -4,15 +4,15 @@ using Globals;
 public partial class MainMenu : Control
 {
     [Export]
-    private Button _ConnectionLocalButton;
+    private Button _connectionLocalButton;
 
     [Export]
-    private Button _ConnectionSteamButton;
+    private Button _connectionSteamButton;
 
     public override void _Ready()
-    {
-        _ConnectionLocalButton.Connect(Button.SignalName.Pressed, Callable.From(OnLocalConnectionPressed));
-        _ConnectionSteamButton.Connect(Button.SignalName.Pressed, Callable.From(OnSteamConnectionPressed));
+    {   
+        _connectionLocalButton.Pressed += OnLocalConnectionPressed;
+        _connectionSteamButton.Pressed += OnSteamConnectionPressed;
     }
 
     private void OnLocalConnectionPressed()
